@@ -29,7 +29,11 @@ Browser app for browsing a local folder tree and previewing files (File System A
 ## Tools and choices
 - code-review-graph: in `.mcp.json` the path to the program is the full path on my computer. On another computer, change it to the right path.
 - Course slides: `../RavTech · Agentic Engineering — The 8 Levels.html`. Grep it, never read it whole. Homework is on each level's Wrap-up slide.
-- User is a beginner student. Explain simply, one step at a time, and say where to type each command (chat or terminal).
+- User is a beginner student. Explain simply, one step at a time, and say why each step is needed.
+- For every command, say where to type it (chat or terminal).
+- For every file or folder, give the exact location (path from `file-browser`), a clickable link, and how to do it in VS Code (which panel, right-click, which menu).
+- Homework: the user does it herself. Guide and give hints; do not write the solution code.
+- When writing Hebrew, start every line, bullet and heading with a Hebrew word, never with an English word or code (otherwise the line shows reversed).
 
 
 ## Rule / command / skill / plugin / MCP choices
