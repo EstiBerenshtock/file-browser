@@ -10,6 +10,15 @@
             "command": "bash .claude/hooks/guard-shell.sh"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/guard-files.sh"
+          }
+        ]
       }
     ],
     "PostToolUse": [
