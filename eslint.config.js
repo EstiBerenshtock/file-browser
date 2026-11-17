@@ -17,7 +17,7 @@ const forbiddenGlobals = [
 }));
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', '.code-review-graph'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
