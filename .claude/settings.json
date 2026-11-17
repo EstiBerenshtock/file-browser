@@ -1,5 +1,23 @@
 {
   "effortLevel": "high",
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run test*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Bash(npm install*)",
+      "Bash(npm i *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
