@@ -53,3 +53,6 @@ Pick the lightest tool that works: rule → command → skill → plugin → MCP
 ## Level 7 notes
 
 - Background sessions: run `claude agents` to see each session's status. "Completed" means it finished, "Stopped" means I stopped it. Downside: nobody tells me when it ends, so I have to remember to check.
+- Goal that cannot be met (contradiction): change formatDuration but do not touch src/lib/. Evaluator: "could not be achieved" — the change requires editing src/lib/, which the condition forbids. 1 turn, 1.4k tokens.
+- Goal that cannot be judged ("feels pleasant to every user"): the evaluator stopped it after 5 turns with "could not be achieved". My "stop after 3 turns" did NOT stop it — it is only text the evaluator reads.
+- Rewritten goal (npm run check exit code + empty git status --short, printed): achieved in 1 turn, 1.3k tokens, for the right reason. No goal left set.
