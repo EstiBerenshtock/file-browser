@@ -49,3 +49,7 @@ Pick the lightest tool that works: rule → command → skill → plugin → MCP
   - context7: up-to-date library docs.
   - codebase-memory-mcp + code-review-graph: code graph for reviews.
   - file-browser-server: my own server, practice for the course.
+
+## Level 7 notes
+
+- Background sessions: run `claude agents` to see each session's status. "Completed" means it finished, "Stopped" means I stopped it. Downside: nobody tells me when it ends, so I have to remember to check.
