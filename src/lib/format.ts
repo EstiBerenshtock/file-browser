@@ -3,10 +3,12 @@ const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 /** Files bigger than this (10 MB) get a LARGE tag in the tree. */
 export const LARGE_FILE_BYTES = 10 * 1024 * 1024;
 
+/** True when the file is bigger than LARGE_FILE_BYTES (10 MB). */
 export function isLargeFile(bytes: number): boolean {
   return bytes > LARGE_FILE_BYTES;
 }
 
+/** Turns a byte count into readable text, e.g. "1.5 MB". Returns "—" for invalid input. */
 export function formatSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—';
   let value = bytes;
@@ -19,6 +21,7 @@ export function formatSize(bytes: number): string {
   return `${text} ${UNITS[unit]}`;
 }
 
+/** Turns a date into local readable text. Returns "—" for an invalid date. */
 export function formatDate(date: Date): string {
   if (Number.isNaN(date.getTime())) return '—';
   return date.toLocaleString();
@@ -51,6 +54,7 @@ const EXTENSION_TYPES: Record<string, string> = {
   mov: 'QuickTime video',
 };
 
+/** The file extension in lowercase, without the dot (e.g. "png"), or "" if there is none. */
 export function extensionOf(name: string): string {
   const dot = name.lastIndexOf('.');
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
@@ -64,6 +68,12 @@ export function describeType(name: string, mime: string): string {
   return ext ? `${ext.toUpperCase()} file` : 'File';
 }
 
+/** True when the file is an image, by MIME type or by extension. */
 export function isImage(name: string, mime: string): boolean {
   return mime.startsWith('image/') || /^(jpe?g|png|gif|webp|bmp|svg)$/.test(extensionOf(name));
+}
+
+/** True when the file is a PDF, by MIME type or by extension. */
+export function isPdf(name: string, mime: string): boolean {
+  return mime === 'application/pdf' || extensionOf(name) === 'pdf';
 }

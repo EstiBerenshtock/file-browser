@@ -248,6 +248,12 @@ body {
   object-fit: contain;
 }
 
+.preview-pdf {
+  width: 100%;
+  height: var(--preview-max-height);
+  border: 0;
+}
+
 .meta {
   display: grid;
   grid-template-columns: var(--meta-label-width) 1fr;
