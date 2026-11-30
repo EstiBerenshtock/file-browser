@@ -9,7 +9,7 @@ export function formatDuration(seconds: number): string {
   const total = Math.floor(seconds);
   const m = Math.floor(total / 60);
   const s = total % 60;
-  return `${m}:${s < 10 ? '0' : ''}${s}`;
+  return `${m}:${s < 0 ? '0' : ''}${s}`;
 }
 
 /** Maps a media element's duration value to a state. NaN, Infinity, zero, negative and under 1 s are unknown. */
