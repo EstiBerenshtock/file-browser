@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { formatDate, formatSize, isImage } from '../lib/format';
+import { formatDate, formatSize, isImage, isPdf } from '../lib/format';
 import { readImageDetails, type ImageDetails } from '../lib/imageDetails';
 import { classifyMedia, UNSUPPORTED_MEDIA_MESSAGE, type MediaKind } from '../lib/media';
 import { applyDurationReport, durationLabel, type DurationState } from '../lib/duration';
@@ -16,6 +16,7 @@ interface Loaded {
   metadata: FileMetadata;
   image: ImageDetails | null;
   media: MediaKind;
+  pdf: boolean;
 }
 
 type State = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; loaded: Loaded };
@@ -36,8 +37,11 @@ export function DetailsPane({ entry }: DetailsPaneProps) {
       if (cancelled) return;
       // A temporary in-memory URL; nothing leaves the browser.
       const media = classifyMedia(file.name, file.type);
+      const pdf = isPdf(file.name, file.type);
       if (image || media === 'supported-video' || media === 'supported-audio') previewUrl = URL.createObjectURL(file);
-      setState({ status: 'ready', loaded: { previewUrl, metadata: getFileMetadata(file), image, media } });
+      // Force the PDF type so the browser's built-in viewer shows it even when the file has no MIME type.
+      if (pdf) previewUrl = URL.createObjectURL(new Blob([file], { type: 'application/pdf' }));
+      setState({ status: 'ready', loaded: { previewUrl, metadata: getFileMetadata(file), image, media, pdf } });
     })().catch((e: unknown) => {
       if (!cancelled) setState({ status: 'error', message: e instanceof Error ? e.message : 'Could not read this file.' });
     });
@@ -63,7 +67,7 @@ export function DetailsPane({ entry }: DetailsPaneProps) {
   if (state.status === 'loading') return <p className="empty">Loading…</p>;
   if (state.status === 'error') return <p className="error">{state.message}</p>;
 
-  const { previewUrl, metadata, image, media } = state.loaded;
+  const { previewUrl, metadata, image, media, pdf } = state.loaded;
   const hasPlayer = !!previewUrl && (media === 'supported-video' || media === 'supported-audio');
   return (
     <div className="details-body">
@@ -76,6 +80,11 @@ export function DetailsPane({ entry }: DetailsPaneProps) {
       {previewUrl && image && (
         <div className="preview">
           <img src={previewUrl} alt={metadata.name} />
+        </div>
+      )}
+      {previewUrl && pdf && (
+        <div className="preview">
+          <iframe className="preview-pdf" src={previewUrl} title={`PDF preview: ${metadata.name}`} />
         </div>
       )}
       {media === 'unsupported-media' && (

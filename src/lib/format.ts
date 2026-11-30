@@ -72,3 +72,8 @@ export function describeType(name: string, mime: string): string {
 export function isImage(name: string, mime: string): boolean {
   return mime.startsWith('image/') || /^(jpe?g|png|gif|webp|bmp|svg)$/.test(extensionOf(name));
 }
+
+/** True when the file is a PDF, by MIME type or by extension. */
+export function isPdf(name: string, mime: string): boolean {
+  return mime === 'application/pdf' || extensionOf(name) === 'pdf';
+}
