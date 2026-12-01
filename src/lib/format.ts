@@ -77,3 +77,8 @@ export function isImage(name: string, mime: string): boolean {
 export function isPdf(name: string, mime: string): boolean {
   return mime === 'application/pdf' || extensionOf(name) === 'pdf';
 }
+
+/** True when the file is a video, by MIME type or by extension. */
+export function isVideo(name: string, mime: string): boolean {
+  return mime.startsWith('video/') || /^(mp4|mov|webm|mkv|avi|m4v)$/.test(extensionOf(name));
+}
