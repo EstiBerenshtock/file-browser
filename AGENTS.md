@@ -59,3 +59,6 @@ Pick the lightest tool that works: rule → command → skill → plugin → MCP
 - /loop, self-paced (no interval): Claude picked 20 min ("only time passes"). Esc while it waited stopped it in the terminal. In the VS Code extension Esc did NOT stop it.
 - /loop 1m (fixed): survived Esc. "list my scheduled tasks" showed da7dad97 [session-only]; "cancel that task" removed it; listing again showed "No scheduled jobs".
 - Exit ("Exit and stop tasks") + claude --continue: no loop came back. List was empty, no new hello.
+- Shortcut `/loop 1m /goal npm run check passes`: each tick arrived as plain text. Claude just ran the check once; no goal was set. A loop cannot start a goal, so the hand-off is mine: when the loop reports red, I type /goal.
+- Loop (loop.md, 2m) + goal: loop reported red (broke format.ts), I typed /goal, goal fixed it, next tick was green. While the goal worked the loop did not tick; ticks wait for an idle session, so they take turns.
+- Conflict: the stop-on-red.sh hook demanded a fix on the red tick, while loop.md says only report. Claude did not fix; the fix came from /goal.
