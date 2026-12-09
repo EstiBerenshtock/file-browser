@@ -56,3 +56,6 @@ Pick the lightest tool that works: rule → command → skill → plugin → MCP
 - Goal that cannot be met (contradiction): change formatDuration but do not touch src/lib/. Evaluator: "could not be achieved" — the change requires editing src/lib/, which the condition forbids. 1 turn, 1.4k tokens.
 - Goal that cannot be judged ("feels pleasant to every user"): the evaluator stopped it after 5 turns with "could not be achieved". My "stop after 3 turns" did NOT stop it — it is only text the evaluator reads.
 - Rewritten goal (npm run check exit code + empty git status --short, printed): achieved in 1 turn, 1.3k tokens, for the right reason. No goal left set.
+- /loop, self-paced (no interval): Claude picked 20 min ("only time passes"). Esc while it waited stopped it in the terminal. In the VS Code extension Esc did NOT stop it.
+- /loop 1m (fixed): survived Esc. "list my scheduled tasks" showed da7dad97 [session-only]; "cancel that task" removed it; listing again showed "No scheduled jobs".
+- Exit ("Exit and stop tasks") + claude --continue: no loop came back. List was empty, no new hello.
