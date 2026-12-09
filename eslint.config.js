@@ -17,8 +17,8 @@ const forbiddenGlobals = [
 }));
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
-  js.configs.recommended,
+{ ignores: ['dist', 'node_modules', '.code-review-graph', '.claude/workflows'] },  
+js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

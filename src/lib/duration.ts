@@ -1,3 +1,4 @@
+// Video and audio duration: state, m:ss formatting and labels for the UI.
 export type DurationState = { status: 'loading' } | { status: 'ready'; seconds: number } | { status: 'unknown' };
 
 export const LOADING_LABEL = 'Loading...';
