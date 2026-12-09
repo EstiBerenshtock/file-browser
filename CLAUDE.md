@@ -8,3 +8,7 @@
 | One condition you can check (tests pass) | /goal | 2.4k tokens, 1 turn, 1 min | The condition can't be measured ("feels pleasant") |
 | Watch and report, no end state | /loop | 3 ticks × ~73k session ≈ 220k tokens | The task has an end; use /goal |
 | Many files, same question | Workflow | 4 agents, ~175k tokens, 24 s | One simple check; use one prompt |
+
+## Level 8 notes
+
+- Agent teams switch: turn it off (CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=0) for one-shot jobs that only need a result, like a single review. With it on, any named agent becomes a teammate that stays alive and keeps costing until shut down.
