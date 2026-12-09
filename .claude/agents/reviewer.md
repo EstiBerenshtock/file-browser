@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Read-only code reviewer. Checks code against a rule and reports findings. Never edits files.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, SendMessage
 model: haiku
 ---
 
