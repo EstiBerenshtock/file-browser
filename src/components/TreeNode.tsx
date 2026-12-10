@@ -1,5 +1,6 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { formatSize, isLargeFile } from '../lib/format';
+import { folderStats } from '../lib/folderStats';
 import type { FileEntry, FsEntry } from '../lib/types';
 
 interface TreeNodeProps {
@@ -33,6 +34,18 @@ function FileBadges({ entry }: { entry: FileEntry }) {
       {isLargeFile(size) && <span className="large-tag">LARGE</span>}
       <span className="row-size">{formatSize(size)}</span>
     </>
+  );
+}
+
+function FolderBar({ items }: { items: FsEntry[] }) {
+  const stats = folderStats(items);
+  if (stats.images + stats.videos + stats.other === 0) return null;
+  return (
+    <span className="folder-bar" aria-hidden="true">
+      <span className="folder-bar-seg folder-bar-image" style={{ width: `${stats.images}%` }} />
+      <span className="folder-bar-seg folder-bar-video" style={{ width: `${stats.videos}%` }} />
+      <span className="folder-bar-seg folder-bar-other" style={{ width: `${stats.other}%` }} />
+    </span>
   );
 }
 
@@ -132,6 +145,7 @@ export function TreeNode({ entry, selectedPath, onSelect, defaultExpanded = fals
             {isDirectory ? '📁' : '📄'}
           </span>
           <span className="row-name">{entry.name || '(unnamed)'}</span>
+          {isDirectory && children.status === 'ready' && <FolderBar items={children.items} />}
           {entry.kind === 'file' && <FileBadges entry={entry} />}
         </button>
       </div>

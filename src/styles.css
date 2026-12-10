@@ -27,6 +27,9 @@
   --sidebar-width: 320px;
   --preview-max-height: 320px;
   --meta-label-width: 120px;
+  --bar-image: #2e9e5b;
+  --bar-video: #8a4fd6;
+  --bar-other: #9aa3b0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -41,6 +44,9 @@
     --color-hover-bg: #31353c;
     --color-error: #ff8a80;
     --color-preview-bg: #23262b;
+    --bar-image: #4fc27f;
+    --bar-video: #b48cf0;
+    --bar-other: #5c6470;
   }
 }
 
@@ -302,3 +308,20 @@ body {
   width: 100%;
   color-scheme: light dark;
 }
+
+/* Folder content bar: share of images, videos and other entries. */
+.folder-bar {
+  display: inline-flex;
+  width: 48px;
+  height: 4px;
+  margin-left: 6px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-border);
+  vertical-align: middle;
+}
+.folder-bar-seg { display: block; height: 100%; }
+.folder-bar-image { background: var(--bar-image); }
+.folder-bar-video { background: var(--bar-video); }
+.folder-bar-other { background: var(--bar-other); }
