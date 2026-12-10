@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { formatDate, formatSize, isImage, isPdf } from '../lib/format';
+import { formatDate, formatRelativeDate, formatSize, isImage, isPdf } from '../lib/format';
 import { readImageDetails, type ImageDetails } from '../lib/imageDetails';
 import { classifyMedia, UNSUPPORTED_MEDIA_MESSAGE, type MediaKind } from '../lib/media';
 import { applyDurationReport, durationLabel, type DurationState } from '../lib/duration';
@@ -101,7 +101,7 @@ export function DetailsPane({ entry }: DetailsPaneProps) {
         {hasPlayer && (
           <Row label="Duration" value={durationLabel(duration)} live />
         )}
-        <Row label="Modified" value={formatDate(metadata.lastModified)} />
+        <Row label="Modified" value={`${formatDate(metadata.lastModified)} (${formatRelativeDate(metadata.lastModified, new Date())})`} />
         {image?.info && <Row label="Dimensions" value={`${image.info.width} × ${image.info.height} px`} />}
       </dl>
       {image && (

@@ -27,6 +27,21 @@ export function formatDate(date: Date): string {
   return date.toLocaleString();
 }
 
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
+
+/** Turns a date into text relative to `now`, e.g. "3 hours ago". Returns "—" for invalid input. */
+export function formatRelativeDate(date: Date, now: Date): string {
+  if (Number.isNaN(date.getTime()) || Number.isNaN(now.getTime())) return '—';
+  const diffMs = now.getTime() - date.getTime();
+  if (diffMs < MINUTE_MS) return 'just now';
+  const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'} ago`;
+  if (diffMs < HOUR_MS) return plural(Math.floor(diffMs / MINUTE_MS), 'minute');
+  if (diffMs < DAY_MS) return plural(Math.floor(diffMs / HOUR_MS), 'hour');
+  return plural(Math.floor(diffMs / DAY_MS), 'day');
+}
+
 /** Turns a ratio into a percent text, e.g. 0.25 gives "25%". Returns "—" for invalid input. */
 export function formatPercent(ratio: number): string {
   if (!Number.isFinite(ratio)) return '—';
