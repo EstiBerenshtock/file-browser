@@ -15,3 +15,5 @@
 - Team on disk: named session-<first 8 chars of lead session id>. ~/.claude/teams/session-<id>/ (config.json + inboxes/<name>.json) is deleted when the session ends; ~/.claude/tasks/session-<id>/ survives (task files go, .highwatermark and .lock stay).
 - Inbox entry fields: from, text, summary, timestamp, color, msgV, msg_id, type, read. Inboxes drain to [] once read, so I caught messages with a polling loop. Task assignments also arrive as inbox messages.
 - Teammate transcripts: ~/.claude/projects/<project>/<lead-session-id>/subagents/agent-a<name>-*.jsonl.
+
+- Subagent or teammate (same reviewer.md, unchanged): "does every src/lib function handle empty input?". Subagent (teams=0): 28.8k tokens, 21.6 s. Team of two (checker + skeptic): 70.4k tokens by tool (36.0k + 34.4k), ~528k summed from transcripts, 64.4 s. The team found nothing new: all "yes", skeptic refuted nothing. Lesson: a question with one clear answer needs a result, not a conversation, so use a subagent. Tool-reported teammate tokens = last call's context, not the run total.
