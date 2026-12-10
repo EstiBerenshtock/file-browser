@@ -27,6 +27,12 @@ export function formatDate(date: Date): string {
   return date.toLocaleString();
 }
 
+/** Turns a ratio into a percent text, e.g. 0.25 gives "25%". Returns "—" for invalid input. */
+export function formatPercent(ratio: number): string {
+  if (!Number.isFinite(ratio)) return '—';
+  return `${Math.round(ratio * 100)}%`;
+}
+
 const EXTENSION_TYPES: Record<string, string> = {
   jpg: 'JPEG image',
   jpeg: 'JPEG image',
