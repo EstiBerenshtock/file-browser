@@ -12,3 +12,6 @@
 ## Level 8 notes
 
 - Agent teams switch: turn it off (CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=0) for one-shot jobs that only need a result, like a single review. With it on, any named agent becomes a teammate that stays alive and keeps costing until shut down.
+- Team on disk: named session-<first 8 chars of lead session id>. ~/.claude/teams/session-<id>/ (config.json + inboxes/<name>.json) is deleted when the session ends; ~/.claude/tasks/session-<id>/ survives (task files go, .highwatermark and .lock stay).
+- Inbox entry fields: from, text, summary, timestamp, color, msgV, msg_id, type, read. Inboxes drain to [] once read, so I caught messages with a polling loop. Task assignments also arrive as inbox messages.
+- Teammate transcripts: ~/.claude/projects/<project>/<lead-session-id>/subagents/agent-a<name>-*.jsonl.
