@@ -17,3 +17,5 @@
 - Teammate transcripts: ~/.claude/projects/<project>/<lead-session-id>/subagents/agent-a<name>-*.jsonl.
 
 - Subagent or teammate (same reviewer.md, unchanged): "does every src/lib function handle empty input?". Subagent (teams=0): 28.8k tokens, 21.6 s. Team of two (checker + skeptic): 70.4k tokens by tool (36.0k + 34.4k), ~528k summed from transcripts, 64.4 s. The team found nothing new: all "yes", skeptic refuted nothing. Lesson: a question with one clear answer needs a result, not a conversation, so use a subagent. Tool-reported teammate tokens = last call's context, not the run total.
+- Exercise 6, team of three (haiku) built the folder content bar: lib-dev folderStats.ts, test-dev folderStats.test.ts, ui-dev TreeNode.tsx; lead added the CSS vars to styles.css on ui-dev's request. Every file matched its lane. Task 3 waited on task 1, then unblocked. ~5 min, $1.07, waited for me ~0 min (auto mode, approved at once).
+- Lesson: a teammate that was shut down wakes up when someone messages it (test-dev thanked lib-dev) and costs again. Tell teammates not to message a finished teammate; shut down only after all messages are sent.
