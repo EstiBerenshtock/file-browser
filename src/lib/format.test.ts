@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { formatPercent, formatRelativeDate } from './format';
+import { fileBadge, formatPercent, formatRelativeDate } from './format';
+
+describe('fileBadge', () => {
+  it('returns the extension in upper case', () => {
+    expect(fileBadge('report.pdf')).toBe('PDF');
+    expect(fileBadge('Photo.JPEG')).toBe('JPEG');
+  });
+
+  it('returns "" when the name has no extension', () => {
+    expect(fileBadge('README')).toBe('');
+    expect(fileBadge('.bashrc')).toBe('');
+  });
+});
 
 describe('formatPercent', () => {
   it('formats 0.25 as "25%"', () => {

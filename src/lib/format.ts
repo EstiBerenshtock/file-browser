@@ -81,6 +81,11 @@ export function extensionOf(name: string): string {
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
 }
 
+/** The short badge text for a file, e.g. "PDF" for "report.pdf", or "" if there is no extension. */
+export function fileBadge(name: string): string {
+  return extensionOf(name).toUpperCase();
+}
+
 /** A readable type label, from the file extension or MIME type. */
 export function describeType(name: string, mime: string): string {
   const ext = extensionOf(name);

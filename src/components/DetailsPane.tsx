@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { formatDate, formatRelativeDate, formatSize, isImage, isPdf } from '../lib/format';
+import { fileBadge, formatDate, formatRelativeDate, formatSize, isImage, isPdf } from '../lib/format';
 import { readImageDetails, type ImageDetails } from '../lib/imageDetails';
 import { classifyMedia, UNSUPPORTED_MEDIA_MESSAGE, type MediaKind } from '../lib/media';
 import { applyDurationReport, durationLabel, type DurationState } from '../lib/duration';
@@ -71,7 +71,10 @@ export function DetailsPane({ entry }: DetailsPaneProps) {
   const hasPlayer = !!previewUrl && (media === 'supported-video' || media === 'supported-audio');
   return (
     <div className="details-body">
-      <h2 className="details-title">{metadata.name}</h2>
+      <h2 className="details-title">
+        {metadata.name}
+        {fileBadge(metadata.name) && <span className="type-badge">{fileBadge(metadata.name)}</span>}
+      </h2>
       {hasPlayer && (
         <div className="preview">
           <MediaPlayer kind={media === 'supported-video' ? 'video' : 'audio'} url={previewUrl} name={metadata.name} onDuration={onDuration} />
