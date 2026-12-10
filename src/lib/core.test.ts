@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeType, formatSize, isImage } from './format';
+import { describeType, formatSize, isImage, isPdf } from './format';
 import { getFileMetadata } from './metadata';
 import { fromFileList } from './sources';
 import type { FsEntry } from './types';
@@ -32,6 +32,12 @@ describe('type helpers', () => {
     expect(isImage('a.png', '')).toBe(true);
     expect(isImage('a', 'image/webp')).toBe(true);
     expect(isImage('a.txt', 'text/plain')).toBe(false);
+  });
+
+  it('detects PDFs', () => {
+    expect(isPdf('Report.PDF', '')).toBe(true);
+    expect(isPdf('scan', 'application/pdf')).toBe(true);
+    expect(isPdf('a.png', 'image/png')).toBe(false);
   });
 });
 

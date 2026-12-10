@@ -1,3 +1,4 @@
+// Decides if a file is playable video, playable audio, unsupported media, or not media.
 import { extensionOf } from './format';
 
 export type MediaKind = 'supported-video' | 'supported-audio' | 'unsupported-media' | 'other';
